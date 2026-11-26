@@ -1,0 +1,15 @@
+[Unit]
+Description=SOA Smart Attendance Client
+After=network.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/attendance
+ExecStart=/home/pi/attendance/venv/bin/python /home/pi/attendance/attendance_client.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
